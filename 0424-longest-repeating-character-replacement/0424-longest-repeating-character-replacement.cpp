@@ -1,23 +1,26 @@
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        int left = 0;
+
+        int l = 0;
         int maxFreq = 0;
         int maxLen = 0;
 
         int freq[26] = {0};
 
-        for(int right = 0; right < s.size(); right++) {
-            freq[s[right] - 'A']++;
+        for (int r = 0; r < s.size(); r++) {
 
-            maxFreq = max(maxFreq, freq[s[right] - 'A']);
+            freq[s[r] - 'A']++;
 
-            while((right - left + 1) - maxFreq > k) {
-                freq[s[left] - 'A']--;
-                left++;
+            maxFreq = max(maxFreq, freq[s[r] - 'A']);
+
+            while ((r - l + 1) - maxFreq > k) {
+
+                freq[s[l] - 'A']--;
+                l++;
             }
 
-            maxLen = max(maxLen, right - left + 1);
+            maxLen = max(maxLen, r - l + 1);
         }
 
         return maxLen;
